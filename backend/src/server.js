@@ -2,7 +2,6 @@
 
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
@@ -21,8 +20,6 @@ import reportRoutes from './api/reports/reports.routes.js';
 // Create Express app
 const app = express();
 
-// Security middleware
-// app.use(helmet());
 
 // CORS configuration for frontend
 const corsOptions = {
@@ -35,29 +32,22 @@ const corsOptions = {
     'http://127.0.0.1:3000'
   ],
   credentials: true,
-  optionsSuccessStatus: 200,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: [
-    'Origin',
-    'X-Requested-With',
-    'Content-Type',
-    'Accept',
-    'Authorization',
-    'Cache-Control',
-    'Pragma'
-  ]
+  // optionsSuccessStatus: 200,
+  // methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  // allowedHeaders: [
+  //   'Origin',
+  //   'X-Requested-With',
+  //   'Content-Type',
+  //   'Accept',
+  //   'Authorization',
+  //   'Cache-Control',
+  //   'Pragma'
+  // ]
 };
 
 app.use(cors(corsOptions));
 
-// Handle preflight requests for all routes
-app.options('*', (req, res) => {
-  res.header('Access-Control-Allow-Origin', req.headers.origin);
-  res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,PATCH,OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Origin,X-Requested-With,Content-Type,Accept,Authorization,Cache-Control,Pragma');
-  res.header('Access-Control-Allow-Credentials', 'true');
-  res.sendStatus(200);
-});
+
 
 // Rate limiting -
 const limiter = rateLimit({
